@@ -254,6 +254,11 @@
    "edition": "2026.1",
    "date": "2026-11-09",
    "text": "Biologics: every change now has its PAC/2024 (v1.2) row, with the lower category when the row conditions are met; changes that only exist for chemical drugs say that PAC/2024 has no row. Corrected drug product process changes (DP 40: notifiable, not supplement) and in-process limits (DS 15)."
+  },
+  {
+   "edition": "2026.1",
+   "date": "2026-11-29",
+   "text": "Checked every PAC/2024 row the pack cites against the guidance itself (version 1.2). Corrected three: DS 2(b), a new facility or suite within an existing drug substance site, and DS 4(b)/5(b), a moderate change to cell culture or purification, are notifiable (Level II) when the row's conditions are met and supplements otherwise (they were one level too low); DP 33(d), a fill volume change, is notifiable when conditions 1 and 4 are met without 5 (it went straight to supplement)."
   }
  ],
  "filing": {

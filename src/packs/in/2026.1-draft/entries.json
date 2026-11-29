@@ -174,17 +174,17 @@
        "ask": "pacConds",
        "on": {
         "yes": {
-         "cat": "L3",
-         "src": "pac24",
-         "at": "DS 2(b)",
-         "why": "A new or replacement drug substance facility or suite within an existing site: annual notification (Level III), because every condition for the lower level is met.",
-         "note": "If any one condition in the row is not met, the change stays at the higher level."
-        },
-        "no": {
          "cat": "L2",
          "src": "pac24",
          "at": "DS 2(b)",
-         "why": "A new or replacement drug substance facility or suite within an existing site: notifiable change (Level II)."
+         "why": "A new or replacement drug substance facility or suite within an existing site: notifiable change (Level II) when conditions 1 to 6 of the row are met.",
+         "note": "If any condition in the row is not met, the change moves to the next higher level (PAC/2024, 2.1)."
+        },
+        "no": {
+         "cat": "L1",
+         "src": "pac24",
+         "at": "DS 2(b)",
+         "why": "A new or replacement drug substance facility or suite within an existing site, without every condition of the row: supplement (Level I)."
         }
        }
       },
@@ -241,17 +241,17 @@
        "ask": "pacConds",
        "on": {
         "yes": {
-         "cat": "L3",
-         "src": "pac24",
-         "at": "DS 2(b)",
-         "why": "A new or replacement facility for an intermediate within an existing site: annual notification (Level III), because every condition for the lower level is met.",
-         "note": "If any one condition in the row is not met, the change stays at the higher level."
-        },
-        "no": {
          "cat": "L2",
          "src": "pac24",
          "at": "DS 2(b)",
-         "why": "A new or replacement facility for an intermediate within an existing site: notifiable change (Level II)."
+         "why": "A new or replacement drug substance facility or suite within an existing site: notifiable change (Level II) when conditions 1 to 6 of the row are met.",
+         "note": "If any condition in the row is not met, the change moves to the next higher level (PAC/2024, 2.1)."
+        },
+        "no": {
+         "cat": "L1",
+         "src": "pac24",
+         "at": "DS 2(b)",
+         "why": "A new or replacement drug substance facility or suite within an existing site, without every condition of the row: supplement (Level I)."
         }
        }
       },
@@ -905,17 +905,17 @@
        "ask": "pacConds",
        "on": {
         "yes": {
-         "cat": "L3",
-         "src": "pac24",
-         "at": "DS 4(b), 5(b)",
-         "why": "A change with moderate potential impact (for example a different type of chromatography): annual notification (Level III), because every condition for the lower level is met.",
-         "note": "If any one condition in the row is not met, the change stays at the higher level."
-        },
-        "no": {
          "cat": "L2",
          "src": "pac24",
          "at": "DS 4(b), 5(b)",
-         "why": "A change with moderate potential impact (for example a different type of chromatography): notifiable change (Level II)."
+         "why": "A change with moderate potential impact (for example a different type of chromatography): notifiable change (Level II) when conditions 2 and 4 of the row are met.",
+         "note": "If any condition in the row is not met, the change moves to the next higher level (PAC/2024, 2.1)."
+        },
+        "no": {
+         "cat": "L1",
+         "src": "pac24",
+         "at": "DS 4(b), 5(b)",
+         "why": "A change with moderate potential impact, without conditions 2 and 4 of the row: supplement (Level I)."
         }
        }
       },
@@ -2126,10 +2126,10 @@
          "note": "If any one condition in the row is not met, the change stays at the higher level."
         },
         "no": {
-         "cat": "L1",
+         "cat": "L2",
          "src": "pac24",
          "at": "DP 33(d)",
-         "why": "A fill volume change at the same concentration is a supplement (Level I) unless the conditions for a lower level are met."
+         "why": "A fill volume change at the same concentration is a notifiable change (Level II) when conditions 1 and 4 are met but not condition 5; without conditions 1 and 4 it is a supplement (Level I)."
         }
        }
       }

@@ -74,4 +74,13 @@ t('new drug permission: 90 working days and the right form', () => {
   const pkg = buildChangePackage({ pack: inForce, product: P['generic-tablet'], kase: k, filing: f });
   assert.equal(pkg.region, 'IN'); assert.equal(pkg.product.in.route, 'manufacture');
 });
+t('PAC/2024 rows checked against the guidance (29 November 2026): DS 2(b), DS 4(b)/5(b), DP 33(d)', () => {
+  for (const pack of [inForce, inDraft]) {
+    assert.equal(cls(pack, 'mab-infusion', 'ds-site-move', { existingSite: 'yes', pacConds: 'yes' }).category, 'L2');
+    assert.equal(cls(pack, 'mab-infusion', 'ds-site-move', { existingSite: 'yes', pacConds: 'no' }).category, 'L1');
+    assert.equal(cls(pack, 'mab-infusion', 'ds-process-change', { pacImpact: 'moderate', pacConds: 'yes' }).category, 'L2');
+    assert.equal(cls(pack, 'mab-infusion', 'ds-process-change', { pacImpact: 'moderate', pacConds: 'no' }).category, 'L1');
+    assert.equal(cls(pack, 'mab-infusion', 'cc-count', { pacCountKind: 'fill', pacConds: 'no' }).category, 'L2');
+  }
+});
 console.log(`India tests: ${n} passed`);
