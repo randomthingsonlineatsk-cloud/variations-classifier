@@ -49,3 +49,29 @@ export function rolloutFile(k, product, user = null) {
     })),
   };
 }
+
+// ---- from the Aggregate Report Planner ------------------------------------------------------------
+// A PBRER that finds a new important risk proposes a CCDS warning. The planner sends it as an
+// "aggregate/safety-variation" file; this app starts the same labelling rollout case from it, so each
+// region's route is classified here (EU: C.4 for new data, or C.3 to implement agreed wording, under
+// the 2025 guidelines; US: a labeling supplement). Keep in step with
+// aggregate-report-planner/src/domain/pbrer.ts (safetyVariationFile, schema 1).
+export const AGG_VARIATION_KIND = 'aggregate/safety-variation';
+const PRODUCT_OF_INN = { lumiravostat: 'nce-tablet' };
+
+export function parseAggregateVariation(text) {
+  let d;
+  try { d = typeof text === 'string' ? JSON.parse(text) : text; } catch { throw new Error('This file is not valid JSON.'); }
+  if (d?.format !== AGG_VARIATION_KIND) throw new Error('This is not a safety variation file from the Aggregate Report Planner.');
+  if ((d.schema ?? 1) > 1) throw new Error('This file was made by a newer version of the Aggregate Report Planner.');
+  const id = PRODUCT_OF_INN[d.product?.inn];
+  if (!id) throw new Error(`This app has no product for ${d.product?.brand ?? d.product?.inn ?? 'the file'}.`);
+  if (!kindOf(d.change?.kind ?? '')) throw new Error(`Unknown kind of change "${d.change?.kind}".`);
+  // The same shape as a Labelling Workbench change, so the rollout starts the same way.
+  return {
+    kind: LW_CHANGE_KIND, schema: 1, product: { id }, regions: d.regions ?? [],
+    ccds: { kind: d.change.kind, text: d.change.wording ?? '', version: d.change.ccdsVersion ?? '', date: d.change.date ?? today() },
+    trigger: `${d.foundIn?.report ?? 'Periodic report'} with DLP ${d.foundIn?.dataLockPoint ?? '?'}: ${d.change.risk ?? ''} (${d.change.category ?? ''})`,
+    changeId: null, projectId: null, fromPlanner: { userId: d.userId ?? null, classId: d.classId ?? null },
+  };
+}

@@ -159,3 +159,5 @@ Every control works from the keyboard, form fields have labels, results are anno
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 Built by Khan Gulrez Shagufa Fazal Ahmed.
+
+**Safety changes from the Aggregate Report Planner.** When a PBRER finds a new important risk, the [Aggregate Report Planner](https://github.com/randomthingsonlineatsk-cloud/aggregate-report-planner) exports an `aggregate/safety-variation` file with the proposed CCDS warning. On the Labelling page, **Import a safety change from the Aggregate Report Planner** starts the same rollout case as a Labelling Workbench change, so each region's route is classified here (in the EU, C.4 for new data or C.3 to implement wording the authorities agreed, under the 2025 guidelines).

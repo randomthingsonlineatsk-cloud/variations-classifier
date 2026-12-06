@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { regionsFor } from '../src/engine/packs.js';
 import { BUILTIN_PRODUCTS } from '../src/engine/model.js';
-import { parseLabellingChange, caseFromLabellingChange, rolloutFile, ROLLOUT_KIND } from '../src/engine/labelhandoff.js';
+import { parseLabellingChange, caseFromLabellingChange, rolloutFile, ROLLOUT_KIND, parseAggregateVariation } from '../src/engine/labelhandoff.js';
 
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
@@ -39,6 +39,19 @@ t('the rollout file lists each region with its classification and status', () =>
   const us = out.regions.find((r) => r.region === 'us');
   assert.equal(us.step, 1);
   assert.ok(us.classification.length > 0, 'a classification or a range is given');
+});
+
+t('a safety variation from the Aggregate Report Planner starts the same rollout', () => {
+  const agg = { format: 'aggregate/safety-variation', schema: 1, userId: 'u9', classId: null, product: { inn: 'lumiravostat', brand: 'Ostrevia' }, regions: ['us', 'eu'],
+    foundIn: { report: 'EU PSUR (PBRER format)', dataLockPoint: '2026-03-13' },
+    change: { kind: 'warning', risk: 'Venous thromboembolism', category: 'important identified risk', wording: 'Venous thromboembolism has been reported.', ccdsVersion: '3.0', date: '2026-04-01' } };
+  const d = parseAggregateVariation(JSON.stringify(agg));
+  const { kase } = caseFromLabellingChange(d, product, { userId: 'u' }, regionsFor(product));
+  assert.deepEqual(kase.regions, ['us', 'eu']);
+  assert.equal(kase.ccds.kind, 'warning');
+  assert.match(kase.labellingLink.trigger, /DLP 2026-03-13: Venous thromboembolism/);
+  assert.throws(() => parseAggregateVariation({ ...agg, product: { inn: 'glevantrin' } }), /no product/);
+  assert.throws(() => parseAggregateVariation('{"format":"x"}'), /not a safety variation/);
 });
 
 console.log(`labelling hand-off: ${n} tests passed`);

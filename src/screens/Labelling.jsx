@@ -3,12 +3,13 @@ import { useApp, go } from '../ctx.js';
 import { READY, regionOf, regionsFor } from '../engine/packs.js';
 import { today } from '../engine/model.js';
 import { KINDS, newCcdsCase, rolloutRows } from '../engine/labelling.js';
-import { parseLabellingChange, caseFromLabellingChange } from '../engine/labelhandoff.js';
+import { parseLabellingChange, caseFromLabellingChange, parseAggregateVariation } from '../engine/labelhandoff.js';
 import { readFile } from '../engine/io.js';
 
 export default function Labelling() {
   const { cases, products, productById, user, saveCase, toast } = useApp();
   const fileRef = useRef(null);
+  const aggRef = useRef(null);
   const importLw = async (file) => {
     try {
       const d = parseLabellingChange(await readFile(file));
@@ -17,6 +18,17 @@ export default function Labelling() {
       const { kase, skipped } = caseFromLabellingChange(d, product, user, regionsFor(product));
       await saveCase(kase);
       toast(`Rollout started from the Labelling Workbench (${kase.regions.length} region(s)).${skipped.length ? ` Not set up here for this product: ${skipped.join(', ').toUpperCase()}.` : ''}`, skipped.length ? 'warn' : 'info');
+      go(`/case/${kase.id}`);
+    } catch (e) { toast(e.message, 'error'); }
+  };
+  const importAgg = async (file) => {
+    try {
+      const d = parseAggregateVariation(await readFile(file));
+      const product = productById(d.product.id);
+      if (!product) throw new Error(`This app has no product with the id "${d.product.id}".`);
+      const { kase, skipped } = caseFromLabellingChange(d, product, user, regionsFor(product));
+      await saveCase(kase);
+      toast(`Rollout started from the Aggregate Report Planner (${kase.regions.length} region(s)): ${d.trigger}.${skipped.length ? ` Not set up here for this product: ${skipped.join(', ').toUpperCase()}.` : ''}`, skipped.length ? 'warn' : 'info');
       go(`/case/${kase.id}`);
     } catch (e) { toast(e.message, 'error'); }
   };
@@ -42,6 +54,8 @@ export default function Labelling() {
         <div className="row"><button className="btn primary" type="submit">Start the rollout</button>
           <button className="btn" type="button" onClick={() => fileRef.current?.click()}>Import a change from the Labelling Workbench</button>
           <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={(e) => { if (e.target.files?.[0]) importLw(e.target.files[0]); e.target.value = ''; }} />
+          <button className="btn" type="button" onClick={() => aggRef.current?.click()}>Import a safety change from the Aggregate Report Planner</button>
+          <input ref={aggRef} type="file" accept=".json,application/json" hidden onChange={(e) => { if (e.target.files?.[0]) importAgg(e.target.files[0]); e.target.value = ''; }} />
         </div>
       </form>
       {items.length === 0 ? <p className="muted">No CCDS changes yet.</p> : (
